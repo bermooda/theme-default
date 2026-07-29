@@ -1,0 +1,14 @@
+{
+  "name": "@bermooda/theme-default",
+  "version": "0.1.0",
+  "description": "The default bermooda storefront theme.",
+  "license": "MIT",
+  "files": [
+    "**/*"
+  ],
+  "bermooda": {
+    "title": "Default",
+    "slug": "default",
+    "engine": ">=0.1.0"
+  }
+}
