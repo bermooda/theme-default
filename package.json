@@ -10,5 +10,15 @@
     "title": "Default",
     "slug": "default",
     "engine": ">=0.1.0"
-  }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bermooda/theme-default.git"
+  },
+  "homepage": "https://github.com/bermooda/theme-default",
+  "bugs": "https://github.com/bermooda/theme-default/issues"
 }
