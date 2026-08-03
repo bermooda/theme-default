@@ -21,6 +21,11 @@
   },
   "homepage": "https://github.com/bermooda/theme-default",
   "bugs": "https://github.com/bermooda/theme-default/issues",
+  "scripts": {
+    "lint": "oxlint . && oxfmt --check .",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check ."
+  },
   "peerDependencies": {
     "@heroicons/react": "^2.0.0",
     "clsx": "^2.0.0",
@@ -31,5 +36,9 @@
   "dependencies": {
     "@stripe/react-stripe-js": "^6.7.0",
     "@stripe/stripe-js": "^9.9.0"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.58.0",
+    "oxlint": "^1.73.0"
   }
 }
