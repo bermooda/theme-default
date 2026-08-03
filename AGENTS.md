@@ -63,6 +63,14 @@ sees**. Titles must also be Conventional Commits (`feat: …`, `fix: …`, etc.)
   release-please owns that (release PR titled like
   `chore(main): release 1.2.3`).
 
+### npm dependencies
+
+- Put theme-only runtime packages in `dependencies` (installed into
+  `app/themes/<slug>/node_modules` by the bermooda CLI / `extensions:install`).
+- Put shared shop libraries (`react`, `react-dom`, `react-router`, `clsx`,
+  `@heroicons/react`, …) in `peerDependencies` so they resolve from the shop
+  root. Local `.npmrc` uses `legacy-peer-deps=true` so peers are not nested.
+
 ### npm trusted publishing
 
 Configure this GitHub repo as a trusted publisher on npm for `@bermooda/theme-default`

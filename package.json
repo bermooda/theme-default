@@ -20,5 +20,16 @@
     "url": "git+https://github.com/bermooda/theme-default.git"
   },
   "homepage": "https://github.com/bermooda/theme-default",
-  "bugs": "https://github.com/bermooda/theme-default/issues"
+  "bugs": "https://github.com/bermooda/theme-default/issues",
+  "peerDependencies": {
+    "@heroicons/react": "^2.0.0",
+    "clsx": "^2.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router": "^8.0.0"
+  },
+  "dependencies": {
+    "@stripe/react-stripe-js": "^6.7.0",
+    "@stripe/stripe-js": "^9.9.0"
+  }
 }
