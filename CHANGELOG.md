@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/bermooda/theme-default/compare/v0.2.0...v0.2.1) (2026-08-04)
+
+
+### Bug Fixes
+
+* wrap NotFoundPage in StorefrontShell ([#5](https://github.com/bermooda/theme-default/issues/5)) ([8b916f5](https://github.com/bermooda/theme-default/commit/8b916f58f2f6f5c370eb9d1b49f51a19a1ee0558))
+
 ## [0.2.0](https://github.com/bermooda/theme-default/compare/v0.1.0...v0.2.0) (2026-08-03)
 
 
