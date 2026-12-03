@@ -2,6 +2,7 @@
   "name": "@bermooda/theme-default",
   "version": "0.2.1",
   "description": "The default bermooda storefront theme.",
+  "type": "module",
   "license": "MIT",
   "files": [
     "**/*"
