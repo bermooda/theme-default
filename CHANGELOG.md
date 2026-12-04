@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/bermooda/theme-default/compare/v0.2.1...v0.2.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* declare the package as an ES module ([387b1ee](https://github.com/bermooda/theme-default/commit/387b1ee43048141c1c7ef5632e8d9418931e98c8))
+
 ## [0.2.1](https://github.com/bermooda/theme-default/compare/v0.2.0...v0.2.1) (2026-08-04)
 
 
