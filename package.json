@@ -10,7 +10,11 @@
   "bermooda": {
     "title": "Default",
     "slug": "default",
-    "engine": ">=0.1.0"
+    "engine": ">=0.14.0",
+    "contract": 2,
+    "browserPackages": [
+      "@stripe/stripe-js"
+    ]
   },
   "publishConfig": {
     "access": "public",
@@ -28,14 +32,9 @@
     "fmt:check": "oxfmt --check ."
   },
   "peerDependencies": {
-    "@heroicons/react": "^2.0.0",
-    "clsx": "^2.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-router": "^8.0.0"
+    "remix": "^3.3.0"
   },
   "dependencies": {
-    "@stripe/react-stripe-js": "^6.7.0",
     "@stripe/stripe-js": "^9.9.0"
   },
   "devDependencies": {
