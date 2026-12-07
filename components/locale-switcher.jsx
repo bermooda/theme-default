@@ -1,4 +1,4 @@
-import { useFetcher, useLocation } from 'react-router';
+import { useLocation } from 'react-router';
 
 import { LOCALE_LABELS } from '#/core/i18n/locales';
 
@@ -12,13 +12,14 @@ export default function LocaleSwitcher({
   currentLocale = 'en',
   availableLocales = ['en'],
 }) {
-  const fetcher = useFetcher();
   const location = useLocation();
 
   if (availableLocales.length <= 1) return null;
 
   return (
-    <fetcher.Form method="post" action="/api/set-locale">
+    // A document POST: the Remix handler saves the choice and redirects
+    // back to `returnTo`.
+    <form method="post" action="/api/set-locale">
       <input
         type="hidden"
         name="returnTo"
@@ -27,7 +28,7 @@ export default function LocaleSwitcher({
       <select
         name="locale"
         value={currentLocale}
-        onChange={(e) => fetcher.submit(e.currentTarget.form)}
+        onChange={(e) => e.currentTarget.form.requestSubmit()}
         className="cursor-pointer border-none bg-transparent text-sm font-medium text-stone-600 hover:text-stone-900 focus:outline-none"
         aria-label="Language"
       >
@@ -37,6 +38,6 @@ export default function LocaleSwitcher({
           </option>
         ))}
       </select>
-    </fetcher.Form>
+    </form>
   );
 }
