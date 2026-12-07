@@ -22,7 +22,7 @@ export default function ForgotPasswordPage({ sent: sentProp }) {
     const redirectTo =
       (typeof window !== 'undefined' ? window.location.origin : '') +
       '/account/reset-password';
-    const { error: authError } = await customerAuthClient.forgetPassword({
+    const { error: authError } = await customerAuthClient.requestPasswordReset({
       email,
       redirectTo,
     });
