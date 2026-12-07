@@ -1,4 +1,4 @@
-import { useLocation, useNavigation } from 'react-router';
+import { getStorefront } from '#/core/storefront/sdk';
 
 import {
   CatalogActiveFilters,
@@ -14,105 +14,115 @@ import StorefrontShell, {
   STOREFRONT_GREEN as GREEN,
 } from './storefront-chrome';
 
-export default function SearchPage({
-  query = '',
-  sort = 'relevance',
-  page = 1,
-  filters = {},
-  products = [],
-  total = 0,
-  facets = {},
-  locale,
-  currency,
-}) {
-  const location = useLocation();
-  const navigation = useNavigation();
-  const pathname = '/search';
-  const isSearching = navigation.state === 'loading';
-  const hasFacets = catalogHasFacets(facets);
+/**
+ * @param {import('remix/component').Handle<{
+ *   query?: string,
+ *   sort?: string,
+ *   page?: number,
+ *   filters?: any,
+ *   products?: any[],
+ *   total?: number,
+ *   facets?: any,
+ *   locale?: string,
+ *   currency?: string,
+ * }>} handle
+ */
+export default function SearchPage(handle) {
+  return () => {
+    const {
+      query = '',
+      sort = 'relevance',
+      page = 1,
+      filters = {},
+      products = [],
+      total = 0,
+      facets = {},
+      locale,
+      currency,
+    } = handle.props;
+    const { search } = getStorefront(handle);
+    const pathname = '/search';
+    const hasFacets = catalogHasFacets(facets);
 
-  return (
-    <StorefrontShell>
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <div className="mb-8">
-          <div
-            className="text-[11px] font-semibold tracking-[0.22em] uppercase"
-            style={{ color: GREEN }}
-          >
-            Search
+    return (
+      <StorefrontShell>
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <div className="mb-8">
+            <div
+              className="text-[11px] font-semibold tracking-[0.22em] uppercase"
+              style={{ color: GREEN }}
+            >
+              Search
+            </div>
+            <h1 className="mt-2 font-serif text-3xl tracking-tight text-stone-900 md:text-4xl">
+              {query ? `Results for "${query}"` : 'Browse Products'}
+            </h1>
           </div>
-          <h1 className="mt-2 font-serif text-3xl tracking-tight text-stone-900 md:text-4xl">
-            {query ? `Results for "${query}"` : 'Browse Products'}
-          </h1>
-        </div>
 
-        <div className="mb-6">
-          <CatalogSearchBar query={query} />
-        </div>
+          <div className="mb-6">
+            <CatalogSearchBar query={query} />
+          </div>
 
-        <div className="mb-6">
-          <CatalogActiveFilters
-            filters={filters}
-            facets={facets}
-            locale={locale}
-            currency={currency}
-            pathname={pathname}
-            clearHref="/search"
-          />
-        </div>
+          <div className="mb-6">
+            <CatalogActiveFilters
+              filters={filters}
+              facets={facets}
+              locale={locale}
+              currency={currency}
+              pathname={pathname}
+              clearHref="/search"
+            />
+          </div>
 
-        <div className="flex gap-10">
-          {hasFacets && (
-            <div className="hidden w-56 shrink-0 lg:block">
-              <CatalogFilterSidebar
+          <div className="flex gap-10">
+            {hasFacets ? (
+              <div className="hidden w-56 shrink-0 lg:block">
+                <CatalogFilterSidebar
+                  facets={facets}
+                  filters={filters}
+                  currency={currency}
+                  locale={locale}
+                  pathname={pathname}
+                />
+              </div>
+            ) : null}
+
+            <div className="min-w-0 flex-1">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm text-stone-500 transition-opacity">
+                  {total === 0
+                    ? 'No products found'
+                    : `${total} ${total === 1 ? 'product' : 'products'}`}
+                </p>
+                <CatalogSortSelect sort={sort} pathname={pathname} />
+              </div>
+
+              <CatalogMobileFilters
                 facets={facets}
                 filters={filters}
                 currency={currency}
                 locale={locale}
                 pathname={pathname}
               />
-            </div>
-          )}
 
-          <div className="min-w-0 flex-1">
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-              <p
-                className={`text-sm text-stone-500 transition-opacity ${isSearching ? 'opacity-50' : ''}`}
-              >
-                {total === 0
-                  ? 'No products found'
-                  : `${total} ${total === 1 ? 'product' : 'products'}`}
-              </p>
-              <CatalogSortSelect sort={sort} pathname={pathname} />
-            </div>
+              <div className="transition-opacity">
+                <ProductGrid
+                  products={products}
+                  locale={locale}
+                  currency={currency}
+                />
+              </div>
 
-            <CatalogMobileFilters
-              facets={facets}
-              filters={filters}
-              currency={currency}
-              locale={locale}
-              pathname={pathname}
-            />
-
-            <div
-              className={`transition-opacity ${isSearching ? 'pointer-events-none opacity-40' : ''}`}
-            >
-              <ProductGrid
-                products={products}
-                locale={locale}
-                currency={currency}
+              <CatalogPagination
+                page={page}
+                total={total}
+                pathname={pathname}
+                search={search}
               />
             </div>
-
-            <CatalogPagination
-              page={page}
-              total={total}
-              pathname={pathname}
-              search={location.search}
-            />
           </div>
         </div>
-      </div>
-    </StorefrontShell>
-  );
+      </StorefrontShell>
+    );
+  };
 }

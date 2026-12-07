@@ -1,35 +1,32 @@
-import { useLocation } from 'react-router';
+import { getStorefront } from '#/core/storefront/sdk';
 
-export default function CurrencySwitcher({
-  currentCurrency = 'USD',
-  availableCurrencies = ['USD'],
-}) {
-  const location = useLocation();
+import { SelectSwitcher } from './public/select-switcher';
 
-  if (availableCurrencies.length <= 1) return null;
+/**
+ * @param {import('remix/component').Handle<{
+ *   currentCurrency?: string,
+ *   availableCurrencies?: string[],
+ * }>} handle
+ */
+export default function CurrencySwitcher(handle) {
+  return () => {
+    const { currentCurrency = 'USD', availableCurrencies = ['USD'] } =
+      handle.props;
+    if (availableCurrencies.length <= 1) return null;
+    const { pathname, search } = getStorefront(handle);
 
-  return (
-    // A document POST: the Remix handler saves the choice and redirects
-    // back to `returnTo`.
-    <form method="post" action="/api/set-currency">
-      <input
-        type="hidden"
-        name="returnTo"
-        value={location.pathname + location.search}
-      />
-      <select
+    return (
+      <SelectSwitcher
+        action="/api/set-currency"
         name="currency"
         value={currentCurrency}
-        onChange={(e) => e.currentTarget.form.requestSubmit()}
-        className="cursor-pointer border-none bg-transparent text-sm font-medium text-stone-600 hover:text-stone-900 focus:outline-none"
-        aria-label="Currency"
-      >
-        {availableCurrencies.map((c) => (
-          <option key={c} value={c}>
-            {c}
-          </option>
-        ))}
-      </select>
-    </form>
-  );
+        options={availableCurrencies.map((currency) => ({
+          value: currency,
+          label: currency,
+        }))}
+        returnTo={pathname + search}
+        label="Currency"
+      />
+    );
+  };
 }
