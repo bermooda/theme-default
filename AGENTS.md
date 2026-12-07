@@ -71,9 +71,27 @@ sees**. Titles must also be Conventional Commits (`feat: …`, `fix: …`, etc.)
 
 - Put theme-only runtime packages in `dependencies` (installed into
   `app/themes/<slug>/node_modules` by the bermooda CLI / `extensions:install`).
-- Put shared shop libraries (`react`, `react-dom`, `react-router`, `clsx`,
-  `@heroicons/react`, …) in `peerDependencies` so they resolve from the shop
-  root. Local `.npmrc` uses `legacy-peer-deps=true` so peers are not nested.
+- Put shared shop libraries (`remix`) in `peerDependencies` so they resolve
+  from the shop root. Local `.npmrc` uses `legacy-peer-deps=true` so peers are
+  not nested.
+- A package that an island in `components/public/` imports in the browser
+  also goes in `bermooda.browserPackages` (today `@stripe/stripe-js`); the
+  shop's asset server serves no others.
+
+### Components
+
+The theme is extension contract 2 (`bermooda.contract`): components are
+`remix/component` and render on the server. Read the shop's
+[theme guide](https://github.com/bermooda/bermooda/blob/master/docs/themes.md#contract-2-remixcomponent).
+
+- Components import the shop through the storefront SDK,
+  `#/core/storefront/sdk` (`getStorefront`, `getT`, `getFormatPrice`,
+  `SlotBlocks`, `cx`, …), and sibling files with relative paths. Never import
+  `*.server` modules.
+- Browser code goes in `components/public/` as islands (`clientEntry`); pass
+  them plain, serializable props. Everything else is server-only.
+- Links are `<a href>` and forms are `<form method="post">`; pages get the
+  result of a form post as the `actionData` prop.
 
 ### npm trusted publishing
 
