@@ -10,7 +10,7 @@
     "**/*.mts",
     "**/*.cts"
   ],
-  "plugins": ["react"],
+  "plugins": [],
   "rules": {
     "no-unused-vars": "warn"
   },
@@ -24,7 +24,25 @@
             "patterns": [
               {
                 "group": ["#/themes/**"],
-                "message": "Inside a theme, import sibling theme modules with relative paths. Keep `#/…` only for core app modules (core, components, libs, utils, etc.)."
+                "message": "Inside a theme, import sibling theme modules with relative paths. Keep `#/…` only for core app modules (core, libs, ui, utils, etc.)."
+              },
+              {
+                "group": [
+                  "react",
+                  "react/**",
+                  "react-dom",
+                  "react-dom/**",
+                  "react-router",
+                  "react-router/**",
+                  "@react-router/**",
+                  "@headlessui/react",
+                  "@heroicons/react",
+                  "@heroicons/react/**",
+                  "@dnd-kit/**",
+                  "sonner",
+                  "@testing-library/react"
+                ],
+                "message": "bermooda has no React: write UI with remix/component and take icons from #/ui/public/icons."
               }
             ]
           }
